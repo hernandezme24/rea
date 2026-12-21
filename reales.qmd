@@ -1,0 +1,92 @@
+---
+title: "Numeros Reales"
+subtitle: "Representacion grafica y tecnologicas"
+author: "Lic. Martin Hernandez"
+lang: es
+format:
+  revealjs:
+    theme: simple
+    output-file: index.html
+    embed-resources: true
+    slide-number: true
+    transition: slide
+    background-transition: fade
+    chalkboard: false
+    center: true
+    smaller: true
+    scrollable: true
+    css: styles.css
+---
+
+## Página 1: Portada
+
+<iframe src="pagina_01.html" width="100%" height="540px" style="border: 1px solid #90b8f8; border-radius: 8px; background: #ffffff; box-shadow: 0 4px 12px rgba(11, 94, 215, 0.10);" loading="lazy"></iframe>
+
+---
+
+## Página 2
+
+<iframe src="pagina_02.html" width="100%" height="540px" style="border: 1px solid #90b8f8; border-radius: 8px; background: #ffffff; box-shadow: 0 4px 12px rgba(11, 94, 215, 0.10);" loading="lazy"></iframe>
+
+---
+
+## Página 3
+
+<iframe src="pagina_03.html" width="100%" height="540px" style="border: 1px solid #90b8f8; border-radius: 8px; background: #ffffff; box-shadow: 0 4px 12px rgba(11, 94, 215, 0.10);" loading="lazy"></iframe>
+
+---
+
+## Página 4
+
+<iframe src="pagina_04.html" width="100%" height="540px" style="border: 1px solid #90b8f8; border-radius: 8px; background: #ffffff; box-shadow: 0 4px 12px rgba(11, 94, 215, 0.10);" loading="lazy"></iframe>
+
+---
+
+## Página 5
+
+<iframe src="pagina_05.html" width="100%" height="540px" style="border: 1px solid #90b8f8; border-radius: 8px; background: #ffffff; box-shadow: 0 4px 12px rgba(11, 94, 215, 0.10);" loading="lazy"></iframe>
+
+---
+
+## Página 6
+
+<iframe src="pagina_06.html" width="100%" height="540px" style="border: 1px solid #90b8f8; border-radius: 8px; background: #ffffff; box-shadow: 0 4px 12px rgba(11, 94, 215, 0.10);" loading="lazy"></iframe>
+
+---
+
+## Página 7
+
+<iframe src="pagina_07.html" width="100%" height="540px" style="border: 1px solid #90b8f8; border-radius: 8px; background: #ffffff; box-shadow: 0 4px 12px rgba(11, 94, 215, 0.10);" loading="lazy"></iframe>
+
+---
+
+## Página 8
+
+<iframe src="pagina_08.html" width="100%" height="540px" style="border: 1px solid #90b8f8; border-radius: 8px; background: #ffffff; box-shadow: 0 4px 12px rgba(11, 94, 215, 0.10);" loading="lazy"></iframe>
+
+---
+
+## Página 9
+
+<iframe src="pagina_09.html" width="100%" height="540px" style="border: 1px solid #90b8f8; border-radius: 8px; background: #ffffff; box-shadow: 0 4px 12px rgba(11, 94, 215, 0.10);" loading="lazy"></iframe>
+
+---
+
+## Página 10
+
+<iframe src="pagina_10.html" width="100%" height="540px" style="border: 1px solid #90b8f8; border-radius: 8px; background: #ffffff; box-shadow: 0 4px 12px rgba(11, 94, 215, 0.10);" loading="lazy"></iframe>
+
+---
+
+## Página 11
+
+<iframe src="pagina_11.html" width="100%" height="540px" style="border: 1px solid #90b8f8; border-radius: 8px; background: #ffffff; box-shadow: 0 4px 12px rgba(11, 94, 215, 0.10);" loading="lazy"></iframe>
+
+---
+
+## Página 12
+
+<iframe src="pagina_12.html" width="100%" height="540px" style="border: 1px solid #90b8f8; border-radius: 8px; background: #ffffff; box-shadow: 0 4px 12px rgba(11, 94, 215, 0.10);" loading="lazy"></iframe>
+
+
+

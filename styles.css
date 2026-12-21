@@ -1,0 +1,47 @@
+/* Fondo blanco con degradado suave */
+.reveal {
+  background: linear-gradient(135deg, #ffffff 0%, #f0f4f8 55%, #dce8f5 100%);
+  color: #111111;
+}
+
+/* Títulos principales y subtítulos en azul */
+.reveal h1,
+.reveal h2,
+.reveal h3,
+.reveal h4 {
+  color: #0b5ed7;
+}
+
+/* Texto general, listas, párrafos y tablas en negro */
+.reveal p,
+.reveal li,
+.reveal td,
+.reveal blockquote {
+  color: #111111;
+}
+
+/* Encabezados de tabla y textos en negrita */
+.reveal th {
+  color: #0b5ed7;
+  border-bottom: 2px solid #0b5ed7;
+}
+
+.reveal strong {
+  color: #084298;
+}
+
+/* Número de diapositiva y enlaces en azul */
+.reveal .slide-number,
+.reveal a {
+  color: #0b5ed7;
+}
+
+/* Borde suave y sombra ligera para las imágenes */
+.reveal section img {
+  border: 1px solid #90b8f8;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(11, 94, 215, 0.10);
+  background: #ffffff;
+  max-height: 78vh;
+  width: auto;
+}

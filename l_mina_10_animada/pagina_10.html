@@ -1,0 +1,294 @@
+<!DOCTYPE html><html lang="es"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lámina 10 — Animación Tecnológica</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #060b16;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  .stage {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    cursor: pointer;
+    user-select: none;
+    background: #060b16;
+  }
+
+  /* Slide image with subtle digital boot-in & micro-breathe */
+  .slide-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    animation: bootReveal 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards,
+               holoFloat 8s ease-in-out infinite 0.9s;
+    transform-origin: center center;
+  }
+
+  @keyframes bootReveal {
+    0% {
+      opacity: 0;
+      filter: brightness(1.4) contrast(1.15) saturate(0.4);
+      clip-path: inset(48% 0 48% 0);
+      transform: scale(1.03);
+    }
+    45% {
+      opacity: 1;
+      filter: brightness(1.15) contrast(1.08) saturate(1.1);
+      clip-path: inset(8% 0 8% 0);
+    }
+    100% {
+      opacity: 1;
+      filter: brightness(1) contrast(1) saturate(1);
+      clip-path: inset(0 0 0 0);
+      transform: scale(1);
+    }
+  }
+
+  @keyframes holoFloat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.006); }
+  }
+
+  /* Faint animated tech dot-grid overlay */
+  .tech-grid {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(circle, rgba(0, 102, 255, 0.22) 1px, transparent 1px),
+      linear-gradient(to right, rgba(0, 170, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(0, 170, 255, 0.04) 1px, transparent 1px);
+    background-size: 24px 24px, 48px 48px, 48px 48px;
+    opacity: 0.45;
+    animation: gridDrift 14s linear infinite;
+  }
+
+  @keyframes gridDrift {
+    0% { background-position: 0 0, 0 0, 0 0; }
+    100% { background-position: 24px 24px, 48px 48px, 48px 48px; }
+  }
+
+  /* Laser scanline sweep */
+  .scan-beam {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 54px;
+    top: -60px;
+    pointer-events: none;
+    background: linear-gradient(
+      to bottom,
+      rgba(0, 212, 255, 0) 0%,
+      rgba(0, 140, 255, 0.08) 60%,
+      rgba(0, 229, 255, 0.35) 95%,
+      rgba(0, 229, 255, 0.85) 100%
+    );
+    border-bottom: 1.5px solid rgba(0, 229, 255, 0.9);
+    box-shadow: 0 4px 18px rgba(0, 162, 255, 0.45);
+    animation: scanSweep 4.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    animation-delay: 3.15s;
+  }
+
+  @keyframes scanSweep {
+    0% { transform: translateY(-60px); opacity: 0; }
+    8% { opacity: 1; }
+    82% { opacity: 1; }
+    92%, 100% { transform: translateY(460px); opacity: 0; }
+  }
+
+  /* Subtle CRT / digital micro-scanlines */
+  .micro-lines {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 3px,
+      rgba(0, 85, 255, 0.025) 3px,
+      rgba(0, 85, 255, 0.025) 4px
+    );
+  }
+
+  /* HUD corner brackets */
+  .hud-corner {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    pointer-events: none;
+    border-color: #0055ff;
+    border-style: solid;
+    opacity: 0.75;
+    transition: all 0.25s ease;
+    animation: cornerPulse 3s ease-in-out infinite;
+  }
+  .hud-tl { top: 10px; left: 10px; border-width: 2px 0 0 2px; }
+  .hud-tr { top: 10px; right: 10px; border-width: 2px 2px 0 0; }
+  .hud-bl { bottom: 10px; left: 10px; border-width: 0 0 2px 2px; }
+  .hud-br { bottom: 10px; right: 10px; border-width: 0 2px 2px 0; }
+
+  .stage:hover .hud-corner {
+    width: 22px;
+    height: 22px;
+    border-color: #00b8ff;
+    opacity: 1;
+  }
+
+  @keyframes cornerPulse {
+    0%, 100% { opacity: 0.55; }
+    50% { opacity: 0.95; }
+  }
+
+  /* Telemetry pill */
+  .hud-tag {
+    position: absolute;
+    top: 12px;
+    right: 34px;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: rgba(6, 14, 34, 0.78);
+    border: 1px solid rgba(0, 140, 255, 0.45);
+    color: #7dd3fc;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    backdrop-filter: blur(4px);
+  }
+
+  .hud-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #00e5ff;
+    box-shadow: 0 0 8px #00e5ff;
+    animation: blink 1.6s ease-in-out infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.35; transform: scale(0.75); }
+  }
+
+  /* Bottom telemetry progress bar */
+  .hud-bar {
+    position: absolute;
+    left: 34px;
+    right: 34px;
+    bottom: 11px;
+    height: 2px;
+    background: rgba(0, 85, 255, 0.16);
+    pointer-events: none;
+    overflow: hidden;
+    border-radius: 2px;
+  }
+  .hud-bar-fill {
+    height: 100%;
+    width: 32%;
+    background: linear-gradient(90deg, transparent, #0066ff, #00e5ff, transparent);
+    animation: barSlide 3.2s linear infinite;
+    animation-delay: 3.15s;
+  }
+
+  @keyframes barSlide {
+    0% { transform: translateX(-120%); }
+    100% { transform: translateX(420%); }
+  }
+
+  /* Floating data particles canvas */
+  canvas.particles {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+  <div class="stage" id="stage" title="Clic para reiniciar escaneo">
+    <img class="slide-img" id="slideImg" src="images/image_1.png" alt="Lámina 10">
+    <div class="tech-grid"></div>
+    <div class="micro-lines"></div>
+    <canvas class="particles" id="particles"></canvas>
+    <div class="scan-beam" id="scanBeam"></div>
+
+    <div class="hud-corner hud-tl"></div>
+    <div class="hud-corner hud-tr"></div>
+    <div class="hud-corner hud-bl"></div>
+    <div class="hud-corner hud-br"></div>
+
+    <div class="hud-tag">
+      <span class="hud-dot"></span>
+      <span>SYS.10/12 // ONLINE</span>
+    </div>
+
+    <div class="hud-bar"><div class="hud-bar-fill"></div></div>
+  </div>
+
+  <script>
+    // Subtle perimeter tech particles
+    const canvas = document.getElementById('particles');
+    const ctx = canvas.getContext('2d');
+    let w, h;
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    const dots = Array.from({ length: 18 }, () => ({
+      x: Math.random() * 700,
+      y: Math.random() * 400,
+      vx: (Math.random() - 0.5) * 0.35,
+      vy: -0.15 - Math.random() * 0.35,
+      r: 1 + Math.random() * 1.4,
+      a: 0.25 + Math.random() * 0.5
+    }));
+
+    function tick() {
+      ctx.clearRect(0, 0, w, h);
+      for (const d of dots) {
+        d.x += d.vx;
+        d.y += d.vy;
+        if (d.y < -5) { d.y = h + 5; d.x = Math.random() * w; }
+        if (d.x < -5) d.x = w + 5;
+        if (d.x > w + 5) d.x = -5;
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(0, 180, 255, ${d.a})`;
+        ctx.fill();
+      }
+      requestAnimationFrame(tick);
+    }
+    tick();
+
+    // Click to replay digital boot & scan
+    const stage = document.getElementById('stage');
+    const img = document.getElementById('slideImg');
+    const beam = document.getElementById('scanBeam');
+    stage.addEventListener('click', () => {
+      img.style.animation = 'none';
+      beam.style.animation = 'none';
+      void img.offsetWidth;
+      img.style.animation = 'bootReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards, holoFloat 8s ease-in-out infinite 0.8s';
+      beam.style.animation = 'scanSweep 4.6s cubic-bezier(0.4, 0, 0.2, 1) infinite';
+    });
+  </script>
+
+
+</body></html>
